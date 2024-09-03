@@ -16,6 +16,9 @@ export function install() {
             }
 
             return httpCreateServer(options, httpCallback(callback as any));
-        }
+        },
+        enumerable: true,
+        configurable: true,
+        writable: true,
     })
 }
