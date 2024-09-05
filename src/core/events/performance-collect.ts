@@ -19,6 +19,8 @@ export function performanceCollect(valve: Valve) {
 
         // 检查 CPU 和内存使用率是否超出设定限制
         const isOutOfRange = cpu > config.cpu || memory > config.memory;
+        if(!isOutOfRange)
+            outOfRangeTimes = 0;
 
         if (isOutOfRange && !valve.rateLimitingController.force) {
             outOfRangeTimes++;
@@ -42,6 +44,8 @@ export function performanceCollect(valve: Valve) {
 
             // 检查 CPU 和内存使用率是否已恢复到设定的恢复阈值以下
             const isRecovery = cpu < recovery.cpu && memory < recovery.memory;
+            if(!isRecovery)
+                recoveryTimes = 0;
 
             // 如果之前启用了强制速率限制
             if (isRecovery) {

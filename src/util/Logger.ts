@@ -26,6 +26,8 @@ export class Logger {
         }
 
         this._isDebug = debug;
+        if(debug)
+            this.debug = this.info;
     }
 
     private _log(level: LogLevel, message: Message, ...args) {
