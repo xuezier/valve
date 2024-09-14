@@ -9,7 +9,7 @@ on:
 
 jobs:
   publish-npm:
-    runs-on: [ self-hosted ]
+    runs-on: [ node-builder ]
     steps:
       - uses: actions/checkout@v2
 
