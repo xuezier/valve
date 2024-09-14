@@ -11,7 +11,7 @@ npm install @gaoding/valve [--save]
 
 - [x] 接口限流
 - [x] 服务限流
-- [ ] ip 隔离
+- [x] ip 隔离
 - [x] 手动触发
 - [x] 拦截器 - filter
 
