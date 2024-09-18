@@ -9,7 +9,7 @@ export function getRealIP(request: IncomingMessage) {
 
     // 优先使用 X-Forwarded-For 头字段获取客户端真实 IP 地址
     // 注意：X-Forwarded-For 是由多个代理服务器追加的，取最左侧的 IP 地址即为客户端真实 IP
-    const clientIP = xForwardedFor ? (<string>xForwardedFor).split(',')[0] : <string>xRealIP;
+    const clientIP = request.headers['x-gd-real-ip'] || xForwardedFor ? (<string>xForwardedFor).split(',')[0] : <string>xRealIP;
 
     // 如果没有 X-Forwarded-For 头字段，则使用 X-Real-IP 头字段获取客户端真实 IP 地址
     // 如果两者都不存在，则使用 request.connection.remoteAddress 获取客户端 IP 地址
